@@ -1,5 +1,10 @@
+
 pipeline {
     agent any
+
+    environment {
+        PYTHON = 'C:\\Users\\Alekhya\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
+    }
 
     stages {
 
@@ -7,7 +12,9 @@ pipeline {
             steps {
                 echo 'Starting Build Stage'
 
-                bat 'python -m pip install -r requirements.txt'
+                bat '"%PYTHON%" --version'
+
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
@@ -15,7 +22,7 @@ pipeline {
             steps {
                 echo 'Starting Test Stage'
 
-                bat 'python -m pytest -v'
+                bat '"%PYTHON%" -m pytest -v test_app.py'
             }
         }
 
